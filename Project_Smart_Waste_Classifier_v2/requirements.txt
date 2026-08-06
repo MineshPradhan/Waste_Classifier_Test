@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------------------
+# RUNTIME requirements — everything needed to SERVE the app.
+# Verified against Python 3.10.11 (all packages below publish cp310 wheels
+# for Windows, Linux and macOS, so nothing has to compile from source).
+#
+# Install:  python -m pip install -r requirements.txt
+#
+# For TRAINING and EVALUATION, also install requirements-train.txt.
+# ---------------------------------------------------------------------------
+
+Flask==3.0.3
+Werkzeug==3.0.3
+gunicorn==22.0.0
+
+# TensorFlow 2.15.x is REQUIRED, not just preferred.
+# model/waste_model_final.keras was saved by Keras 2. Keras 3 (bundled with
+# TensorFlow >= 2.16) cannot deserialize it and fails with:
+#     ModuleNotFoundError: No module named 'keras.src.engine'
+# Do not "upgrade" this pin unless you re-export the model first —
+# see training/export_portable.py.
+tensorflow-cpu==2.15.1
+
+# TensorFlow 2.15 is built against the NumPy 1.x ABI. Installing NumPy 2.x
+# alongside it produces the classic
+#     "A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x"
+# crash on import. This upper bound is the single most common cause of
+# "it worked yesterday" breakage in TF projects.
+numpy==1.26.4
+
+Pillow==10.3.0
+
+# ---------------------------------------------------------------------------
+# Deliberately REMOVED from the original requirements.txt — none of these were
+# imported anywhere in the codebase. They added ~150 MB and three extra ways
+# for the install to fail:
+#   opencv-python-headless   (never imported)
+#   pandas                   (never imported)
+#   h5py                     (pulled in by tensorflow anyway)
+#   python-dotenv            (never imported)
+#   matplotlib / seaborn     (training-only -> requirements-train.txt)
+#   scikit-learn             (training-only -> requirements-train.txt)
+# ---------------------------------------------------------------------------

@@ -1,0 +1,19 @@
+# ---------------------------------------------------------------------------
+# TRAINING + EVALUATION requirements.
+# Install these IN ADDITION to requirements.txt, and only on the machine where
+# you actually train. Keeping them out of the runtime install makes deploys
+# much smaller and faster.
+#
+#   python -m pip install -r requirements.txt -r requirements-train.txt
+# ---------------------------------------------------------------------------
+
+-r requirements.txt
+
+scikit-learn==1.5.0     # class weights, classification report, confusion matrix
+matplotlib==3.9.0       # training curves + confusion matrix plots
+seaborn==0.13.2         # heatmap styling in training/evaluate.py
+
+# NOTE: matplotlib 3.9 still allows matplotlib.cm.get_cmap, but it is
+# deprecated and removed in 3.11. utils/prediction.py no longer uses it at all
+# (the jet colormap is computed in numpy), so the serving path is unaffected
+# either way.
